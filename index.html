@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savoria Kitchen | Authentic Fine Dining & Quick Food Delivery</title>
+  <meta name="description" content="Order delicious gourmet food crafted with love. Fresh ingredients, authentic flavors, and quick delivery to your doorstep. Flat 25% OFF with coupon SAVE25!">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍕</text></svg>">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- STICKY GLASSMORPHISM HEADER -->
+  <header class="header" id="header">
+    <div class="container header-container">
+      <!-- Logo -->
+      <a href="#home" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 13.8a4.5 4.5 0 1 1 2.6-8.32 5 5 0 0 1 6.8 0 4.5 4.5 0 1 1 2.6 8.32V18H6v-4.2z"/>
+            <path d="M6 18h12v3H6z"/>
+          </svg>
+        </div>
+        SAVORIA <span>KITCHEN</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="nav-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#chef" class="nav-link">Chef Special</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#pricing" class="nav-link">Meal Bundles</a>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="header-actions">
+        <!-- Search Button -->
+        <button class="btn-icon" id="searchBtn" title="Search Dishes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <!-- Dark/Light Roast Theme Toggle -->
+        <button class="btn-icon" id="themeToggleBtn" title="Toggle Theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button class="btn-icon header-wishlist" id="wishlistHeaderBtn" title="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.78-8.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <!-- Cart Subtotal Pill Button (Desktop) -->
+        <button class="cart-subtotal-btn header-cart-pill" id="cartHeaderBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cartHeaderCount">0 Items</span>
+          <span id="cartHeaderPrice">• ₹0</span>
+        </button>
+
+        <!-- Compact Cart Icon Button (Mobile) -->
+        <button class="btn-icon header-cart-icon" id="cartHeaderMobileBtn" title="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="badge-count" id="cartHeaderMobileBadge">0</span>
+        </button>
+
+        <!-- Login Button (Desktop) -->
+        <button class="btn btn-secondary header-login" id="loginHeaderBtn" style="padding: 8px 16px; font-size: 0.85rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Login
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="hero-banner">
+          <div class="hero-content">
+            <div class="section-tag">✨ Authentic & Gourmet</div>
+            <h1 class="hero-title">Delicious Food <span>Crafted With Love</span></h1>
+            <p class="hero-subtitle">Fresh ingredients, authentic flavours, and lightning quick delivery right to your doorstep.</p>
+            <div class="hero-buttons">
+              <a href="#menu" class="btn btn-primary">
+                Order Now
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="#menu" class="btn btn-secondary">View Menu</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-img-wrapper">
+              <img src="assets/images/hero_chef.png" alt="Chef presenting signature food" class="hero-img">
+            </div>
+
+            <!-- Floating Badge Card 1 -->
+            <div class="floating-card floating-card-1">
+              <div class="floating-icon">🔥</div>
+              <div class="floating-info">
+                <p>Hot & Fresh</p>
+                <small>Woodfired & Handmade</small>
+              </div>
+            </div>
+
+            <!-- Floating Badge Card 2 -->
+            <div class="floating-card floating-card-2">
+              <div class="floating-icon">⚡</div>
+              <div class="floating-info">
+                <p>25 Min Express</p>
+                <small>Live Order Tracking</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BROWSE CATEGORIES (Horizontal Scroll) -->
+    <section class="category-section">
+      <div class="container">
+        <div class="section-tag">Explore Varieties</div>
+        <h2 class="section-title">Browse Categories</h2>
+
+        <div class="category-scroll-container" id="categoryContainer">
+          <!-- Categories rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR DISHES & FILTERS -->
+    <section class="popular-dishes-section" id="menu">
+      <div class="container">
+        <div class="section-tag">Our Bestsellers</div>
+        <h2 class="section-title">Popular Dishes</h2>
+        <p class="section-subtitle">Handcrafted by master chefs using organic, farm-fresh ingredients.</p>
+
+        <!-- Filter Bar -->
+        <div class="dishes-filter-bar">
+          <div class="filter-chips" id="filterChips">
+            <button class="chip-btn active" data-cat="all">All</button>
+            <button class="chip-btn" data-cat="pizza">Pizza</button>
+            <button class="chip-btn" data-cat="burger">Burgers</button>
+            <button class="chip-btn" data-cat="pasta">Pasta</button>
+            <button class="chip-btn" data-cat="indian">Indian</button>
+            <button class="chip-btn" data-cat="drinks">Drinks</button>
+            <button class="chip-btn" data-cat="dessert">Desserts</button>
+          </div>
+
+          <!-- Veg / Non-Veg Toggle -->
+          <div class="diet-toggle-bar">
+            <button class="diet-btn active" data-diet="all">All</button>
+            <button class="diet-btn" data-diet="veg"><span class="diet-icon veg"></span> Veg</button>
+            <button class="diet-btn" data-diet="non-veg"><span class="diet-icon non-veg"></span> Non-Veg</button>
+          </div>
+        </div>
+
+        <!-- Dishes Grid (2 cols on mobile) -->
+        <div class="dishes-grid" id="dishesGrid">
+          <!-- Cards populated via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TODAY'S SPECIAL OFFER BANNER -->
+    <section class="offer-section">
+      <div class="container">
+        <div class="offer-banner">
+          <div>
+            <span class="offer-badge">🎉 Limited Time Deal</span>
+            <h2 class="offer-title">Flat 25% OFF On Your Order</h2>
+            <p class="offer-subtitle">Use coupon code at checkout & get instant discount on all gourmet dishes.</p>
+          </div>
+          <div>
+            <div class="coupon-box">
+              <span>Code:</span>
+              <span class="coupon-code">SAVE25</span>
+              <button class="copy-btn" id="copyCouponBtn">Copy Code</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHEF RECOMMENDATION HIGHLIGHT -->
+    <section class="chef-recommend-section" id="chef">
+      <div class="container">
+        <div class="section-tag">Masterpiece</div>
+        <h2 class="section-title">Chef's Signature Recommendation</h2>
+        
+        <div class="chef-recommend-card">
+          <img src="assets/images/butter_chicken.png" alt="Chef Signature Dish" class="chef-recommend-img">
+          <div class="chef-recommend-content">
+            <div class="chef-signature">Crafted by Master Chef Marco</div>
+            <h3 style="font-family: var(--font-heading); font-size: 2rem; color: var(--heading-brown); margin-bottom: 12px;">Royal Woodfired Butter Chicken & Garlic Naan</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Tender tandoori chicken simmered in rich velvety tomato, cashews & butter gravy, infused with roasted fenugreek and served with fresh garlic butter naan.</p>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+              <span style="font-size: 1.5rem; font-weight: 800; color: var(--primary-orange);">Starting ₹399</span>
+              <span class="rating-badge">★ 4.9 (420+ Reviews)</span>
+            </div>
+            <button class="btn btn-primary" onclick="app.addDishToCart(6)">Order Signature Dish</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-choose-section">
+      <div class="container">
+        <div style="text-align: center;">
+          <div class="section-tag">Our Promises</div>
+          <h2 class="section-title">Why Choose Savoria Kitchen?</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🌿</div>
+            <h3 class="feature-title">Fresh Ingredients</h3>
+            <p class="feature-desc">100% organic, farm-sourced vegetables and premium imported spices.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3 class="feature-title">Fast Express Delivery</h3>
+            <p class="feature-desc">Hot & fresh delivery inside insulated thermal containers in 25 minutes.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👨‍🍳</div>
+            <h3 class="feature-title">Professional Chefs</h3>
+            <p class="feature-desc">Culinary artists with 15+ years experience in Michelin-rated dining.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎧</div>
+            <h3 class="feature-title">24×7 Support</h3>
+            <p class="feature-desc">Dedicated instant order support and live table reservation assistance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS CAROUSEL -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div style="text-align: center;">
+          <div class="section-tag">Testimonials</div>
+          <h2 class="section-title">What Our Guests Say</h2>
+        </div>
+
+        <div class="reviews-slider">
+          <div class="reviews-track" id="reviewsTrack">
+            <!-- Slides rendered via JS -->
+          </div>
+
+          <div class="slider-dots" id="sliderDots">
+            <!-- Dots rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM GALLERY -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-tag">Visual Feast</div>
+        <h2 class="section-title">Photo Gallery</h2>
+        <p class="section-subtitle">Take a glance inside our kitchen, restaurant interior & happy guests.</p>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Items rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING MENU / MEAL BUNDLES -->
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div style="text-align: center;">
+          <div class="section-tag">Value Bundles</div>
+          <h2 class="section-title">Pricing Menu & Meal Packages</h2>
+          <p class="section-subtitle">Curated combo meals designed for every hunger pang and gathering.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3 class="pricing-title">Breakfast Box</h3>
+            <div class="pricing-price">₹149</div>
+            <div class="pricing-features">
+              <span>• Fresh Pancakes or Stuffed Paratha</span>
+              <span>• Cold Coffee / Cutting Chai</span>
+              <span>• Fresh Fruit Bowl</span>
+            </div>
+            <button class="btn btn-secondary" onclick="app.showToast('Breakfast package added!')">Select Package</button>
+          </div>
+
+          <div class="pricing-card">
+            <h3 class="pricing-title">Executive Lunch</h3>
+            <div class="pricing-price">₹249</div>
+            <div class="pricing-features">
+              <span>• Paneer/Chicken Curry + Rice</span>
+              <span>• 2 Butter Naans + Salad</span>
+              <span>• Sweet Gulab Jamun</span>
+            </div>
+            <button class="btn btn-secondary" onclick="app.showToast('Lunch package added!')">Select Package</button>
+          </div>
+
+          <div class="pricing-card popular">
+            <span class="pricing-badge">POPULAR</span>
+            <h3 class="pricing-title">Royal Dinner</h3>
+            <div class="pricing-price">₹349</div>
+            <div class="pricing-features">
+              <span>• Starter + Main Course</span>
+              <span>• Artisanal Bread Basket</span>
+              <span>• Gourmet Dessert & Smoothie</span>
+            </div>
+            <button class="btn btn-primary" onclick="app.showToast('Royal Dinner package added!')">Select Package</button>
+          </div>
+
+          <div class="pricing-card">
+            <h3 class="pricing-title">Couple Combo</h3>
+            <div class="pricing-price">₹499</div>
+            <div class="pricing-features">
+              <span>• 1 Medium Pizza + 1 Gourmet Burger</span>
+              <span>• Loaded Garlic Bread</span>
+              <span>• 2 Cold Beverages</span>
+            </div>
+            <button class="btn btn-secondary" onclick="app.showToast('Couple Combo added!')">Select Package</button>
+          </div>
+
+          <div class="pricing-card">
+            <h3 class="pricing-title">Family Feast</h3>
+            <div class="pricing-price">₹999</div>
+            <div class="pricing-features">
+              <span>• 2 Large Pizzas + Biryani Pot</span>
+              <span>• Pasta Bowl + 4 Drinks</span>
+              <span>• Chocolate Fudge Cake</span>
+            </div>
+            <button class="btn btn-secondary" onclick="app.showToast('Family Feast added!')">Select Package</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM STICKY NAVIGATION (Highest Priority Mobile Layout) -->
+  <nav class="mobile-bottom-nav">
+    <a href="#home" class="mobile-nav-item active">
+      <span class="mobile-nav-icon">🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="#menu" class="mobile-nav-item">
+      <span class="mobile-nav-icon">🍽</span>
+      <span>Menu</span>
+    </a>
+    <button class="mobile-nav-item" id="wishlistMobileBtn">
+      <span class="mobile-nav-icon">❤️</span>
+      <span>Wishlist</span>
+      <span class="badge-count" id="wishlistMobileBadge">0</span>
+    </button>
+    <button class="mobile-nav-item" id="cartMobileBtn">
+      <span class="mobile-nav-icon">🛒</span>
+      <span>Cart</span>
+      <span class="badge-count" id="cartMobileBadge">0</span>
+    </button>
+    <button class="mobile-nav-item" id="profileMobileBtn">
+      <span class="mobile-nav-icon">👤</span>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/919876543210?text=Hello%20Savoria%20Kitchen,%20I%20would%20like%20to%20place%20an%20order!" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.764.459 3.486 1.333 5.001L2 22l5.129-1.346c1.464.799 3.116 1.22 4.88 1.22 5.507 0 9.991-4.479 9.991-9.985 0-2.667-1.04-5.174-2.928-7.06A9.919 9.919 0 0 0 12.012 2zm.001 1.722a8.23 8.23 0 0 1 5.84 2.422c1.56 1.562 2.419 3.639 2.419 5.845 0 4.557-3.708 8.263-8.26 8.263-1.468 0-2.909-.39-4.17-1.127l-.299-.176-3.097.812.827-3.018-.194-.308a8.21 8.21 0 0 1-1.26-4.446c0-4.557 3.708-8.267 8.263-8.267zm-3.606 4.368c-.225 0-.584.084-.888.416-.304.331-1.162 1.136-1.162 2.77 0 1.634 1.192 3.216 1.356 3.438.165.223 2.302 3.593 5.666 4.996.801.334 1.426.534 1.914.685.805.25 1.538.214 2.117.128.647-.096 1.99-.813 2.271-1.597.281-.784.281-1.455.197-1.597-.084-.143-.309-.225-.648-.392s-1.99-.982-2.3-1.094c-.309-.112-.533-.168-.758.169-.225.337-.872 1.094-1.069 1.318-.197.225-.394.253-.732.084-.337-.168-1.426-.526-2.716-1.677-1.004-.895-1.682-2-1.879-2.337-.197-.337-.021-.52.148-.688.152-.152.337-.394.506-.59.168-.197.225-.337.337-.563.112-.225.056-.422-.028-.59-.084-.168-.758-1.826-1.04-2.499-.272-.656-.551-.567-.758-.577z"/></svg>
+  </a>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo" style="color: #FFFFFF;">
+            <div class="logo-icon">🍕</div>
+            SAVORIA <span>KITCHEN</span>
+          </a>
+          <p>Elevating daily dining into a luxury experience. Crafted with passion, delivered with speed.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon">IG</a>
+            <a href="#" class="social-icon">FB</a>
+            <a href="#" class="social-icon">TW</a>
+            <a href="#" class="social-icon">YT</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#menu">Popular Menu</a>
+            <a href="#chef">Chef Special</a>
+            <a href="#pricing">Meal Bundles</a>
+            <a href="#gallery">Gallery</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Opening Hours</h4>
+          <div class="footer-links">
+            <span>Monday - Friday:</span>
+            <strong style="color: #FFFFFF;">10:00 AM - 11:30 PM</strong>
+            <span style="margin-top: 6px;">Saturday - Sunday:</span>
+            <strong style="color: #FFFFFF;">09:00 AM - 12:00 AM</strong>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 10px;">Subscribe to receive secret discount coupons & weekly chef specials.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); app.showToast('Subscribed to newsletter!');">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-primary" style="padding: 10px 18px;">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Savoria Kitchen Restaurant Brand. All Rights Reserved. Crafted for Food Lovers in India.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+     MODALS & DRAWERS
+     ========================================================================== -->
+
+  <!-- SHOPPING CART DRAWER -->
+  <div class="modal-backdrop" id="cartBackdrop">
+    <div class="drawer-container" id="cartDrawer">
+      <div class="drawer-header">
+        <h3>Your Food Basket 🛒</h3>
+        <button class="modal-close-btn" id="closeCartBtn">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItemsList">
+        <!-- Cart items rendered via JS -->
+      </div>
+      <div class="drawer-footer">
+        <!-- Promo Coupon Input -->
+        <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+          <input type="text" id="couponInput" placeholder="Coupon Code (e.g. SAVE25)" style="flex: 1; padding: 10px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-light); font-size: 0.88rem; outline: none; text-transform: uppercase;">
+          <button class="btn btn-secondary" id="applyCouponBtn" style="padding: 10px 18px;">Apply</button>
+        </div>
+
+        <!-- Bill Summary -->
+        <div class="bill-summary">
+          <div class="bill-row"><span>Item Subtotal</span><span id="billSubtotal">₹0</span></div>
+          <div class="bill-row"><span>Discount (SAVE25)</span><span id="billDiscount" style="color: var(--primary-orange);">-₹0</span></div>
+          <div class="bill-row"><span>Delivery Charge</span><span id="billDelivery">₹40</span></div>
+          <div class="bill-row"><span>Taxes & GST (5%)</span><span id="billTax">₹0</span></div>
+          <div class="bill-row total"><span>To Pay</span><span id="billTotal">₹0</span></div>
+        </div>
+
+        <button class="btn btn-primary" id="checkoutBtn" style="width: 100%;">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WISHLIST DRAWER -->
+  <div class="modal-backdrop" id="wishlistBackdrop">
+    <div class="drawer-container" id="wishlistDrawer">
+      <div class="drawer-header">
+        <h3>Saved Favorites ❤️</h3>
+        <button class="modal-close-btn" id="closeWishlistBtn">✕</button>
+      </div>
+      <div class="drawer-body" id="wishlistItemsList">
+        <!-- Items rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- DISH QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="dishModalBackdrop">
+    <div class="modal-content" id="dishModal">
+      <button class="modal-close-btn" id="closeDishModalBtn">✕</button>
+      <div id="dishModalContent">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT & ORDER TRACKER MODAL -->
+  <div class="modal-backdrop" id="checkoutModalBackdrop">
+    <div class="modal-content" style="max-width: 580px;">
+      <button class="modal-close-btn" id="closeCheckoutBtn">✕</button>
+      
+      <div id="checkoutFormStep">
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 16px; color: var(--heading-brown);">Complete Your Order 🛵</h3>
+        
+        <form onsubmit="app.submitOrder(event)">
+          <div style="margin-bottom: 14px;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">Delivery Address</label>
+            <textarea required placeholder="Enter full address, flat number, street name" style="width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-family: inherit; font-size: 0.9rem; outline: none; background: var(--bg-card); color: var(--heading-brown);"></textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">Full Name</label>
+              <input type="text" required placeholder="Aman Sharma" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); outline: none; background: var(--bg-card); color: var(--heading-brown);">
+            </div>
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">Mobile Number</label>
+              <input type="tel" required placeholder="+91 98765 43210" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); outline: none; background: var(--bg-card); color: var(--heading-brown);">
+            </div>
+          </div>
+
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 8px;">Select Payment Mode</label>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px;">
+            <label style="border: 1px solid var(--border-light); padding: 10px; border-radius: var(--radius-sm); text-align: center; cursor: pointer; font-size: 0.85rem; font-weight: 600;">
+              <input type="radio" name="payment" value="upi" checked style="margin-right: 4px;"> UPI / GPay
+            </label>
+            <label style="border: 1px solid var(--border-light); padding: 10px; border-radius: var(--radius-sm); text-align: center; cursor: pointer; font-size: 0.85rem; font-weight: 600;">
+              <input type="radio" name="payment" value="card" style="margin-right: 4px;"> Card
+            </label>
+            <label style="border: 1px solid var(--border-light); padding: 10px; border-radius: var(--radius-sm); text-align: center; cursor: pointer; font-size: 0.85rem; font-weight: 600;">
+              <input type="radio" name="payment" value="cod" style="margin-right: 4px;"> Cash (COD)
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Confirm & Pay <span id="checkoutPayAmount">₹0</span></button>
+        </form>
+      </div>
+
+      <!-- ORDER SUCCESS & LIVE TRACKER STEP -->
+      <div id="checkoutSuccessStep" style="display: none; text-align: center; padding: 20px 0;">
+        <div style="font-size: 3.5rem; margin-bottom: 12px;">🎉</div>
+        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--heading-brown);">Order Placed Successfully!</h3>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">Order ID: <strong style="color: var(--primary-orange);">#SAV-84920</strong></p>
+
+        <div class="order-tracker">
+          <div class="step-item completed">
+            <div class="step-dot">✓</div>
+            <span>Confirmed</span>
+          </div>
+          <div class="step-item completed">
+            <div class="step-dot">👨‍🍳</div>
+            <span>Preparing</span>
+          </div>
+          <div class="step-item">
+            <div class="step-dot">🛵</div>
+            <span>On The Way</span>
+          </div>
+          <div class="step-item">
+            <div class="step-dot">🏠</div>
+            <span>Delivered</span>
+          </div>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--heading-brown); margin-bottom: 24px;">Estimated Delivery Time: <strong>22 Minutes</strong></p>
+        <button class="btn btn-secondary" onclick="app.closeCheckoutModal()">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH OVERLAY MODAL -->
+  <div class="modal-backdrop" id="searchBackdrop">
+    <div class="modal-content" style="max-width: 600px;">
+      <button class="modal-close-btn" id="closeSearchBtn">✕</button>
+      <h3 style="font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 16px; color: var(--heading-brown);">Search Gourmet Dishes 🔍</h3>
+      <input type="text" id="searchInput" placeholder="Type dish name (e.g. Pizza, Biryani, Coffee)..." style="width: 100%; padding: 14px 18px; border-radius: var(--radius-pill); border: 2px solid var(--primary-orange); font-size: 1rem; outline: none; background: var(--bg-card); color: var(--heading-brown); margin-bottom: 20px;">
+      
+      <div id="searchResultsList" style="display: flex; flex-direction: column; gap: 12px; max-height: 340px; overflow-y: auto;">
+        <!-- Search items rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN / REGISTER MODAL -->
+  <div class="modal-backdrop" id="loginBackdrop">
+    <div class="modal-content" style="max-width: 440px; text-align: center;">
+      <button class="modal-close-btn" id="closeLoginBtn">✕</button>
+      <div style="font-size: 2.8rem; margin-bottom: 8px;">👤</div>
+      <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--heading-brown); margin-bottom: 8px;">Welcome to Savoria</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 24px;">Sign in to track orders, save favorites & earn reward points.</p>
+      
+      <form onsubmit="event.preventDefault(); app.showToast('Successfully logged in! 🎉'); app.closeLoginModal();">
+        <input type="tel" required placeholder="Enter Mobile Number (+91)" style="width: 100%; padding: 12px 16px; border-radius: var(--radius-pill); border: 1px solid var(--border-light); font-size: 0.95rem; outline: none; margin-bottom: 14px; background: var(--bg-card); color: var(--heading-brown);">
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Get OTP & Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY -->
+  <div class="modal-backdrop" id="lightboxBackdrop">
+    <div style="position: relative; max-width: 90%; max-height: 85vh;">
+      <button class="modal-close-btn" id="closeLightboxBtn" style="position: absolute; top: -16px; right: -16px; z-index: 10;">✕</button>
+      <img id="lightboxImg" src="" alt="Gallery Preview" style="max-width: 100%; max-height: 80vh; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
